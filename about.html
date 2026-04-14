@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – Conquer Sales</title>
+  <meta name="description" content="The story behind Conquer Sales — raising the GTM bar across the Baltics, one founder at a time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0a0a0a; --dark: #111111; --card: #1a1a1a; --border: #2a2a2a;
+      --accent: #e8ff00; --text: #f0f0f0; --muted: #888; --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 5%;
+      background: rgba(10,10,10,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .logo svg { width: 32px; height: 32px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .btn-nav { background: var(--accent); color: var(--black); padding: 10px 22px; border-radius: 6px; font-weight: 700; font-size: 0.88rem; }
+
+    .page-hero {
+      padding: 160px 5% 80px;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(232,255,0,0.06) 0%, transparent 70%);
+      text-align: center;
+    }
+    .section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .page-hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px; }
+    .page-hero p { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin: 0 auto; }
+
+    section { padding: 80px 5%; }
+    .section-title { font-size: clamp(1.6rem, 3.5vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px; }
+    .section-sub { font-size: 1rem; color: var(--muted); max-width: 560px; margin-bottom: 48px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; gap: 40px; } .nav-links { display: none; } }
+
+    .purpose-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .purpose-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .purpose-list li .icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .purpose-list li .text strong { display: block; font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .purpose-list li .text span { font-size: 0.85rem; color: var(--muted); }
+
+    .story-block { background: var(--dark); }
+    .story-text { font-size: 1rem; color: var(--muted); line-height: 1.8; }
+    .story-text p { margin-bottom: 20px; }
+    .story-text strong { color: var(--text); }
+
+    .founder-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 36px; position: sticky; top: 100px;
+    }
+    .founder-card .name { font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
+    .founder-card .role { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 20px; }
+    .founder-card .bio { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+    .founder-skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      background: rgba(232,255,0,0.08); border: 1px solid rgba(232,255,0,0.15);
+      color: var(--accent); padding: 4px 12px; border-radius: 100px;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .founder-stat-row { display: flex; gap: 24px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .founder-stat .num { font-size: 1.6rem; font-weight: 900; color: var(--white); letter-spacing: -0.03em; }
+    .founder-stat .lbl { font-size: 0.75rem; color: var(--muted); }
+
+    .cta-section { background: var(--dark); text-align: center; }
+    .btn-primary { background: var(--accent); color: var(--black); padding: 15px 32px; border-radius: 8px; font-weight: 800; font-size: 0.95rem; display: inline-block; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary { background: transparent; color: var(--text); padding: 15px 32px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border); display: inline-block; transition: border-color 0.2s; margin-left: 12px; }
+    .btn-secondary:hover { border-color: var(--muted); }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    footer .copy { font-size: 0.82rem; color: var(--muted); }
+    footer a { font-size: 0.82rem; color: var(--muted); transition: color 0.2s; }
+    footer a:hover { color: var(--white); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <svg viewBox="0 0 32 32" fill="none"><polygon points="16,2 30,28 2,28" fill="#e8ff00" opacity="0.9"/></svg>
+    Conquer Sales
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="corporate.html">Corporate</a></li>
+    <li><a href="index.html#offerings">Coaching</a></li>
+    <li><a href="index.html#join">Join Us</a></li>
+  </ul>
+  <a href="index.html#join" class="btn-nav">Join the Community</a>
+</nav>
+
+<div class="page-hero">
+  <div class="section-label">About Us</div>
+  <h1>Raising the GTM Bar<br>Across the Baltics</h1>
+  <p>One founder, one operator, one conversation at a time.</p>
+</div>
+
+<!-- WHY -->
+<section>
+  <div class="two-col">
+    <div>
+      <div class="section-label">Why We Exist</div>
+      <h2 class="section-title">The Region Has Talent.<br>It Needed a GTM Engine.</h2>
+      <p class="section-sub">The Baltics are full of ambitious founders and operators — but access to practical, modern go-to-market expertise was missing. Conquer Sales was built to fix that.</p>
+      <ul class="purpose-list">
+        <li>
+          <div class="icon">🎯</div>
+          <div class="text"><strong>Democratize GTM Expertise</strong><span>Making world-class go-to-market knowledge accessible across the region, not just in major tech hubs.</span></div>
+        </li>
+        <li>
+          <div class="icon">🤝</div>
+          <div class="text"><strong>Build Professional Networks</strong><span>Connecting founders, operators, investors, and talent across sectors and borders.</span></div>
+        </li>
+        <li>
+          <div class="icon">🚀</div>
+          <div class="text"><strong>Accelerate Revenue Systems</strong><span>Helping startups build the outbound motion, pipeline rhythm, and processes that scale.</span></div>
+        </li>
+        <li>
+          <div class="icon">💪</div>
+          <div class="text"><strong>Strengthen Commercial Talent</strong><span>Developing the next generation of sales leaders and GTM operators in the Baltics.</span></div>
+        </li>
+        <li>
+          <div class="icon">💬</div>
+          <div class="text"><strong>Create Transparent Dialogue</strong><span>Open conversations about scaling challenges — the wins, the failures, and everything in between.</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="founder-card">
+      <div class="name">Cedric Charpenet</div>
+      <div class="role">Founder, Conquer Sales</div>
+      <p class="bio">Cedric identified a gap in the market: the Baltic region had the talent and the ambition, but lacked accessible, practical GTM guidance. He's coached more than 200 founders across Europe and specializes in building the revenue systems that actually scale.</p>
+      <div class="founder-skills">
+        <span class="skill-tag">Revenue Architecture</span>
+        <span class="skill-tag">Positioning Strategy</span>
+        <span class="skill-tag">Outbound Execution</span>
+        <span class="skill-tag">Sales Process Design</span>
+        <span class="skill-tag">ICP Definition</span>
+        <span class="skill-tag">International GTM</span>
+      </div>
+      <div class="founder-stat-row">
+        <div class="founder-stat"><div class="num">200+</div><div class="lbl">Founders Coached</div></div>
+        <div class="founder-stat"><div class="num">500+</div><div class="lbl">Community Members</div></div>
+        <div class="founder-stat"><div class="num">15+</div><div class="lbl">Events Hosted</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-block">
+  <div class="section-label">The Story</div>
+  <h2 class="section-title">From Coffee Meetings<br>to 500+ Members</h2>
+  <div class="two-col">
+    <div class="story-text">
+      <p>It started with <strong>informal coffee meetings</strong> — a handful of founders and sales operators in Vilnius getting together to share what was working, what wasn't, and how to build better GTM engines.</p>
+      <p>The conversations were raw, honest, and immediately useful. No consultants. No slide decks. Just <strong>operators talking to operators</strong>.</p>
+      <p>As word spread, the group grew. More founders joined. More sales leaders wanted in. The coffee meetings became <strong>structured events</strong>, then workshops, then a full community platform.</p>
+      <p>Today, Conquer Sales has <strong>hosted 15+ events</strong> across Vilnius, attracted 500+ members spanning 20+ industries, and launched a structured GTM Accelerator to give founders a repeatable six-week path to their first international revenue motion.</p>
+      <p>The mission hasn't changed: <strong>learning, execution, and connection</strong> — designed to raise the GTM bar across the entire region.</p>
+    </div>
+    <div>
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px;">
+        <div class="section-label">Timeline</div>
+        <div style="display: flex; flex-direction: column; gap: 0;">
+          <div style="display: flex; gap: 16px; padding-bottom: 28px; border-left: 2px solid var(--border); margin-left: 6px; padding-left: 20px; position: relative;">
+            <div style="position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; background: var(--accent); border-radius: 50%;"></div>
+            <div><strong style="display: block; font-size: 0.9rem;">The Beginning</strong><span style="font-size: 0.82rem; color: var(--muted);">Informal coffee meetings in Vilnius between founders and operators</span></div>
+          </div>
+          <div style="display: flex; gap: 16px; padding-bottom: 28px; border-left: 2px solid var(--border); margin-left: 6px; padding-left: 20px; position: relative;">
+            <div style="position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; background: var(--accent); border-radius: 50%;"></div>
+            <div><strong style="display: block; font-size: 0.9rem;">First Formal Events</strong><span style="font-size: 0.82rem; color: var(--muted);">Structured meetups with keynotes, panels, and workshops launch</span></div>
+          </div>
+          <div style="display: flex; gap: 16px; padding-bottom: 28px; border-left: 2px solid var(--border); margin-left: 6px; padding-left: 20px; position: relative;">
+            <div style="position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; background: var(--accent); border-radius: 50%;"></div>
+            <div><strong style="display: block; font-size: 0.9rem;">500+ Members</strong><span style="font-size: 0.82rem; color: var(--muted);">Community spans 20+ industries from fintech to AI</span></div>
+          </div>
+          <div style="display: flex; gap: 16px; margin-left: 6px; padding-left: 20px; position: relative;">
+            <div style="position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 4px rgba(232,255,0,0.2);"></div>
+            <div><strong style="display: block; font-size: 0.9rem;">GTM Accelerator Cohort #1</strong><span style="font-size: 0.82rem; color: var(--accent); font-weight: 600;">Applications open now →</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-label">Get Involved</div>
+  <h2 class="section-title">Be Part of What's Being Built</h2>
+  <p style="color: var(--muted); margin-bottom: 36px; font-size: 1rem;">Join 500+ founders and operators already in the community.</p>
+  <a href="index.html#join" class="btn-primary">Join the Community</a>
+  <a href="mailto:cedric@conquersales.co" class="btn-secondary">Get in Touch</a>
+</section>
+
+<footer>
+  <a href="index.html" class="logo">
+    <svg viewBox="0 0 32 32" fill="none"><polygon points="16,2 30,28 2,28" fill="#e8ff00" opacity="0.9"/></svg>
+    Conquer Sales
+  </a>
+  <div class="copy">© 2025 Conquer Sales. All rights reserved. Conquer Sales is part of Charpstrat MB.</div>
+  <a href="mailto:cedric@conquersales.co">cedric@conquersales.co</a>
+</footer>
+
+</body>
+</html>

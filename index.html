@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conquer Sales – GTM Community for Founders & Sales Leaders</title>
+  <meta name="description" content="The GTM Community for Founders & Sales Leaders Who Want to Scale Internationally. 500+ members across the Baltics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --card: #1a1a1a;
+      --border: #2a2a2a;
+      --accent: #e8ff00;
+      --accent2: #ff6b35;
+      --text: #f0f0f0;
+      --muted: #888;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 5%;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo svg { width: 32px; height: 32px; }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .btn-nav {
+      background: var(--accent);
+      color: var(--black);
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-nav:hover { opacity: 0.85; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 5% 80px;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,255,0,0.07) 0%, transparent 70%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,255,0,0.1);
+      border: 1px solid rgba(232,255,0,0.25);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 32px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 900px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 40px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 64px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--black);
+      padding: 15px 32px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 15px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--muted); background: rgba(255,255,255,0.04); }
+
+    .stats-row {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat { text-align: center; }
+    .stat .num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.03em;
+    }
+    .stat .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* COHORT BANNER */
+    .cohort-banner {
+      background: linear-gradient(135deg, rgba(232,255,0,0.12), rgba(255,107,53,0.1));
+      border: 1px solid rgba(232,255,0,0.2);
+      border-radius: 12px;
+      padding: 20px 32px;
+      margin: 0 5% 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cohort-banner .text strong {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .cohort-banner .text span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* SECTION */
+    section { padding: 100px 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 56px;
+    }
+
+    /* FOR WHO */
+    .for-who { background: var(--dark); }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: rgba(232,255,0,0.3); }
+
+    .card-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(232,255,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* OFFERINGS */
+    .offerings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .offering-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      transition: border-color 0.2s;
+    }
+
+    .offering-card:hover { border-color: rgba(232,255,0,0.3); }
+
+    .offering-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .offering-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(232,255,0,0.08);
+      border: 1px solid rgba(232,255,0,0.15);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* IMPACT */
+    .impact { background: var(--dark); }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .impact-item {
+      background: var(--card);
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .impact-item .big-num {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .impact-item .desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .testimonial {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .testimonial .quote {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .testimonial .author {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stars {
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    /* CORPORATE */
+    .corporate { background: var(--dark); }
+
+    /* JOIN */
+    .join {
+      text-align: center;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(232,255,0,0.06) 0%, transparent 70%);
+    }
+
+    .join-box {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .join-benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      text-align: left;
+      margin: 40px 0;
+    }
+
+    .join-benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .join-benefit::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 800;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer .copy {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      font-size: 0.82rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: var(--white); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 5%; }
+      .nav-links { display: none; }
+      .hero { padding: 120px 5% 60px; }
+      .stats-row { gap: 28px; }
+      .join-benefits { grid-template-columns: 1fr; }
+      .cohort-banner { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="16,2 30,28 2,28" fill="#e8ff00" opacity="0.9"/>
+    </svg>
+    Conquer Sales
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#offerings">Offerings</a></li>
+    <li><a href="#corporate">Corporate</a></li>
+    <li><a href="#coaching">Coaching</a></li>
+    <li><a href="#join">Join Us</a></li>
+  </ul>
+  <a href="#join" class="btn-nav">Join the Community</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge"><span></span> Applications Now Open – Cohort #1</div>
+  <h1>The GTM Community for Founders & Sales Leaders Who Want to <em>Scale Internationally</em></h1>
+  <p>Connecting founders and sales leaders across the Baltics. Modern go-to-market strategy, peer learning, and real execution.</p>
+  <div class="hero-ctas">
+    <a href="#join" class="btn-primary">Join the Community</a>
+    <a href="#offerings" class="btn-secondary">See What's Inside</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="num">500+</div><div class="label">Active Members</div></div>
+    <div class="stat"><div class="num">20+</div><div class="label">Industries</div></div>
+    <div class="stat"><div class="num">15+</div><div class="label">Events Hosted</div></div>
+    <div class="stat"><div class="num">6</div><div class="label">Weeks to GTM Engine</div></div>
+  </div>
+</section>
+
+<!-- COHORT BANNER -->
+<div class="cohort-banner">
+  <div class="text">
+    <strong>Cohort #1: Build Your GTM Engine in 6 Weeks</strong>
+    <span>ICP clarity · Messaging · Outbound motion · Pipeline rhythm · Applications now open</span>
+  </div>
+  <a href="#join" class="btn-primary">Apply Now</a>
+</div>
+
+<!-- FOR WHO -->
+<section class="for-who" id="about">
+  <div class="section-label">Who It's For</div>
+  <h2 class="section-title">Built for the People<br>Actually Doing the Work</h2>
+  <p class="section-sub">Whether you're scaling a startup or modernizing your sales motion, this community was made for you.</p>
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-icon">🚀</div>
+      <h3>Founders Scaling Beyond Local</h3>
+      <p>You need a GTM engine that works internationally. Stop guessing and start executing with a community that's done it.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>Sales & GTM Leaders</h3>
+      <p>Seeking playbook modernization, peer networks, and frameworks that actually close deals in today's market.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <h3>Baltic Tech Newcomers</h3>
+      <p>Building your network from scratch? Get practical GTM knowledge and connect with the right people fast.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Ambitious Professionals</h3>
+      <p>Accelerating your commercial career by surrounding yourself with operators, founders, and revenue leaders.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERINGS -->
+<section id="offerings">
+  <div class="section-label">What You Get</div>
+  <h2 class="section-title">Everything You Need<br>to Build & Scale</h2>
+  <p class="section-sub">Zero theory. Only real GTM execution from people who are living it.</p>
+  <div class="offerings-grid">
+    <div class="offering-card">
+      <div class="tag">Monthly</div>
+      <h3>Meetups & Learning Sessions</h3>
+      <p>Hands-on gatherings where founders and operators share wins, challenges, and playbooks. Zero theory, only real GTM execution.</p>
+    </div>
+    <div class="offering-card">
+      <div class="tag">Deep Dives</div>
+      <h3>Workshops & Expert Sessions</h3>
+      <p>ICP definition, messaging, outbound systems, negotiation, sales processes, deal movement, hiring — led by practitioners who've done it.</p>
+    </div>
+    <div class="offering-card">
+      <div class="tag">Always On</div>
+      <h3>Community & Networking</h3>
+      <p>Connect with founders, sales leaders, investors, and operators across the Baltics. Your next hire, investor, or co-founder is in here.</p>
+    </div>
+    <div class="offering-card">
+      <div class="tag">6 Weeks</div>
+      <h3>GTM Accelerator — Cohort Programme</h3>
+      <p>Structured six-week program: ICP clarity, messaging that converts, outbound motion setup, and pipeline rhythm that compounds. Applications open now.</p>
+    </div>
+    <div class="offering-card">
+      <div class="tag">Teams</div>
+      <h3>Corporate Training & Development</h3>
+      <p>Tailored workshops for your organization's sales teams. Strategy, optimization, GTM planning, negotiation, and expansion — custom built for your context.</p>
+    </div>
+    <div class="offering-card">
+      <div class="tag">1:1</div>
+      <h3>Founder Coaching</h3>
+      <p>Structured guidance with customized GTM planning designed around your specific market, stage, and revenue goals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact">
+  <div class="section-label">Our Impact</div>
+  <h2 class="section-title">Numbers That Matter</h2>
+  <p class="section-sub">Growing every week across the Baltic tech ecosystem.</p>
+  <div class="impact-grid">
+    <div class="impact-item">
+      <div class="big-num">500+</div>
+      <div class="desc">Active Members<br>growing weekly</div>
+    </div>
+    <div class="impact-item">
+      <div class="big-num">20+</div>
+      <div class="desc">Industries Represented<br>from fintech to AI</div>
+    </div>
+    <div class="impact-item">
+      <div class="big-num">15+</div>
+      <div class="desc">Events Hosted<br>since launch</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="community">
+  <div class="section-label">What Members Say</div>
+  <h2 class="section-title">Trusted by the People<br>Building Baltic Tech</h2>
+  <p class="section-sub">Real feedback from founders and operators in the community.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="quote">"The quality of keynote content and panel discussions is unlike anything else in the region. Every session gives me something I can apply immediately."</p>
+      <div class="author">Founder, B2B SaaS — Vilnius</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="quote">"Practical, actionable insights from people who are actually in the trenches. No fluff, no theory — just what works."</p>
+      <div class="author">Sales Leader, Fintech — Riga</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="quote">"The intimate format and engaged crowd sets this apart. I've made connections here that have directly impacted our pipeline."</p>
+      <div class="author">Head of Growth, AI Startup — Tallinn</div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE -->
+<section class="corporate" id="corporate">
+  <div class="section-label">For Organizations</div>
+  <h2 class="section-title">Grow Your Brand &<br>Your Team Together</h2>
+  <p class="section-sub">Partner with Conquer Sales to access the region's top commercial talent and decision-makers.</p>
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-icon">🏆</div>
+      <h3>Exclusive Workshops</h3>
+      <p>Custom training on strategy, optimization, GTM planning, negotiation, and expansion — built for your team's specific needs.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📣</div>
+      <h3>Brand Visibility</h3>
+      <p>Sponsor badges, logo placement, event visibility, and thought leadership opportunities in front of 500+ decision-makers.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💡</div>
+      <h3>Product Showcases</h3>
+      <p>Platform demos, member perks, trial offers, and direct lead generation with a highly qualified commercial audience.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">👥</div>
+      <h3>Talent Access</h3>
+      <p>Job postings, vetted candidate introductions, and early access to the best commercial talent in the Baltic market.</p>
+    </div>
+  </div>
+  <div style="margin-top: 48px; text-align: center;">
+    <a href="mailto:cedric@conquersales.co" class="btn-primary">Talk to Us About Corporate</a>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="join-box">
+    <div class="section-label">Join Us</div>
+    <h2 class="section-title">Ready to Build Your<br>GTM Edge?</h2>
+    <p class="section-sub" style="margin: 0 auto 0;">Be part of the community shaping the future of commercial excellence in the Baltics.</p>
+    <div class="join-benefits">
+      <div class="join-benefit">Learn modern GTM from real practitioners</div>
+      <div class="join-benefit">Network with founders & revenue leaders</div>
+      <div class="join-benefit">Access workshops, meetups & expert sessions</div>
+      <div class="join-benefit">Connect with the Baltic tech ecosystem</div>
+      <div class="join-benefit">Exclusive member discounts & partner perks</div>
+      <div class="join-benefit">Shape the region's commercial future</div>
+    </div>
+    <a href="mailto:cedric@conquersales.co" class="btn-primary" style="font-size: 1rem; padding: 18px 40px;">Join the Community</a>
+    <p style="margin-top: 16px; font-size: 0.82rem; color: var(--muted);">Or email us directly at <a href="mailto:cedric@conquersales.co" style="color: var(--accent);">cedric@conquersales.co</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="16,2 30,28 2,28" fill="#e8ff00" opacity="0.9"/>
+    </svg>
+    Conquer Sales
+  </div>
+  <div class="copy">© 2025 Conquer Sales. All rights reserved. Conquer Sales is part of Charpstrat MB.</div>
+  <a href="mailto:cedric@conquersales.co">cedric@conquersales.co</a>
+</footer>
+
+</body>
+</html>
